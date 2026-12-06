@@ -173,7 +173,7 @@ wdrożeniu odpowiedniej fazy; do tego czasu brzmi „TBD — see §3 Phase <N>�
 
 **Phase 3 — Zapis i izolacja fiszek** (`accept-and-save-cards` 2026-10-27, `manage-saved-cards` 2026-10-29): `tests/integration/accept-proposal.test.ts` (#1: zapis, odrzucone wywołania, accepted ≤ proposed), `tests/integration/manage-cards.test.ts` (#3: B nie edytuje ani nie usuwa fiszki A), e2e `accept-save-cards.spec.ts` (#1) i `manage-saved-cards.spec.ts` (#3); `npm run isolation` sprawdza też PATCH/DELETE.
 
-**Phase 4 — Bramki i smoke produkcji** (częściowo): wszystkie testy z faz 1–3 uruchamiane w CI przy każdym push i PR; hook końca tury (M3L3, PR #14). Smoke po wdrożeniu wykonywany ręcznie z `SMOKE_EMAIL` (2026-10-22 S-01: 9/9; 2026-10-30 S-02 faza 4: 14 PASS, 2 SKIP), bez joba deploy w CI. Otwarte: ochrona gałęzi `main` z wymaganymi checkami nie jest potwierdzona.
+**Phase 4 — Bramki i smoke produkcji** (częściowo): wszystkie testy z faz 1–3 uruchamiane w CI przy każdym push i PR; hook końca tury (M3L3, PR #14). Smoke po wdrożeniu wykonywany ręcznie z `SMOKE_EMAIL` (2026-10-22 S-01: 9/9; 2026-10-30 S-02 faza 4: 14 PASS, 2 SKIP), bez joba deploy w CI. Ochrona gałęzi `main` potwierdzona: wymagany check `review` (recenzent AI w CI, M5L3, PR #29/#31); `ci` i `smoke` uruchamiają się na każdym PR, ale nie są wymagane do merge.
 
 **Phase 1 — Ochrona generowania** (`testing-generation-guard`, 2026-10-23): 31 testów (endpoint + serwis), `npm test` w jobie `ci`.
 - Znana rozbieżność, nietestowana: limit liczony w jednostkach UTF-16, więc emoji liczy się jako 2 znaki, a PRD mówi „10 000 znaków”. Decyzja produktowa, otwarta.
