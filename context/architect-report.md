@@ -74,10 +74,10 @@ Wszystkie cztery artefakty powstały na jednym repo. Oryginały są w klonie (`t
 
 ## 6. Decyzje, które należą do mnie
 
-AI przygotowało mapę i ranking stref ryzyka. To ja wybrałem cudze repo (tldraw) zamiast 10xCards, bo moduł dotyczy pracy z dużym, cudzym kodem z wieloletnią historią. Wybrałem też przepływ A, bo da się go zweryfikować lokalnie, bez infrastruktury tldraw.com.
+AI przygotowało mapę i ranking stref ryzyka. Zdecydowałem się na repozytorium tldraw zamiast 10xCards, ponieważ lepiej pasuje do celu tego modułu – pracy z dużym, cudzym kodem, który rozwijany jest od wielu lat. Wybrałem też przepływ A, ponieważ można go zweryfikować lokalnie, bez konieczności korzystania z infrastruktury tldraw.com.
 
-W L4 przyjąłem zawężenie planu z przeglądu w świeżym kontekście (F1 Fix A): najpierw siatka testów, naprawa i helper osobno. Przypiąłem znany błąd testem zamiast naprawiać go przy okazji, bo faza refaktoru nie może zmieniać zachowania. C4 zatrzymałem świadomie jako pytanie domenowe, a nie strukturalne.
+W L4 zdecydowałem się na zawężenie zakresu zgodnie z wnioskami z wcześniejszego przeglądu (F1 Fix A). Najpierw chciałem przygotować siatkę testów, a dopiero później osobno zająć się naprawą i helperem. Znany błąd postanowiłem najpierw objąć testem, zamiast od razu go naprawiać. Dzięki temu refaktoryzacja nie zmienia przy okazji istniejącego zachowania. C4 zostawiłem jako otwartą kwestię do wyjaśnienia na poziomie domenowym, a nie strukturalnym.
 
-W L5 agent planu niezmienników wybrał INV-LOCK i pominął regułę strzałek, bo zaczynał od dokumentów, które o niej milczą. Nie przyjąłem jego #1 bez zastrzeżeń ani go nie nadpisałem. Zostawiłem oba wyniki jako niezależne wejścia z notą recenzenta, bo ta rozbieżność sama jest wnioskiem o metodzie: reguła nieopisana w dokumentach jest niewidoczna dla analizy „od dokumentów”.
+W L5 agent analizujący niezmienniki wskazał INV-LOCK, pomijając regułę strzałek. Wynikało to z tego, że opierał swoją analizę na dokumentacji, w której ta reguła nie została opisana. Nie przyjąłem bezkrytycznie jego rekomendacji, ale też jej nie odrzuciłem. Zostawiłem oba wyniki jako niezależne punkty odniesienia i dodałem komentarz z perspektywy recenzenta. Uważam, że sama rozbieżność jest istotnym wnioskiem – jeśli jakaś reguła nie została opisana w dokumentacji, analiza oparta wyłącznie na dokumentach może jej po prostu nie wychwycić.
 
-Przy weryfikacji poprawiłem dwie przesadzone tezy agentów: `reparentShapes` z `ignoreShapeLock` jest celowe, a reguła „TipTap z tldraw” dotyczy integratorów, a nie pakietów monorepo.
+Podczas weryfikacji zauważyłem też dwie nieścisłości w analizach agentów. Pierwsza dotyczyła `reparentShapes` z `ignoreShapeLock`, które jest zamierzonym zachowaniem, a nie błędem. Druga dotyczyła reguły „TipTap z tldraw” – odnosi się ona do integratorów, a nie do pakietów monorepo.
